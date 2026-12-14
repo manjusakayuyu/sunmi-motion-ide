@@ -1,0 +1,12 @@
+body.distance{display:block;height:auto;min-height:100vh;overflow:auto;background:#191d20;color:#f1f4f5}
+.distance header{gap:18px}.distance header span,.distance p{color:#b9c2c7}.distance a,#distanceLab{color:#ffab78}.distance header a{margin-left:auto}
+.distance main{display:block;max-width:1160px;margin:auto;padding:22px clamp(14px,3vw,44px) 40px}.distance h1{font-size:26px;letter-spacing:-.04em;margin:0 0 18px}.distance h2{font-size:16px;margin:0 0 8px}
+.distance .settings,.distance .actions,.distance .choices{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.distance [hidden]{display:none!important}.distance select{padding:5px 8px}.distance button{min-height:32px}
+.distance .board{margin:14px 0;overflow:auto;border:1px solid #42494b;border-radius:8px}.distance #world{height:309px;width:100%;background-image:radial-gradient(#9994 .7px,transparent .9px);background-size:16px 16px}.distance .laneTitle{position:absolute;left:24px;color:#f4c8aa;font-size:12px;letter-spacing:.04em;pointer-events:none}.distance #world.locked .matter{pointer-events:none}
+.distance section{margin-top:16px;padding:16px;background:#202529;border:1px solid #3a4144;border-radius:8px}.distance .tablewrap{overflow:auto}.distance table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.distance td,.distance th{padding:7px;text-align:right;white-space:nowrap;border-bottom:1px solid #394044}.distance td:first-child,.distance th:first-child{text-align:left}.distance th{font-weight:500;color:#b0babf}.distance p{margin:9px 0}.distance #notice{min-height:20px;color:#ffd0af}.distance #units,.distance #historyInfo{font-size:12px}.distance #history{max-width:100%}
+
+.distance .observed-replay{position:absolute;inset:0;pointer-events:none}.distance #world.replaying .matter[data-id^="lane"]{visibility:hidden}
+
+.distance #world[data-ready="false"] .matter{pointer-events:none}
+
+header .home-link{margin:0;color:white;text-decoration:none;font-weight:650}header{flex-wrap:wrap}header .home-link:hover{color:#ffba8d}@media(max-width:600px){header{gap:10px}header span{display:none}}

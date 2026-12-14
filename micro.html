@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SUNUI 组件微交互研究</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./micro.css"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="./motion.svg"></head>
+<body><header><a class="home-link" href="./">← SUNMI Motion</a><span>Creation 004-A</span><a id="studio">返回工程</a></header><main>
+<h1 id="title">组件微交互研究</h1><p id="intro"></p>
+<section><h2>Inspector</h2><div class="toolbar">
+<label>对照变量<select id="axis"><option value="frequency">角频率策略</option><option value="material">Button 材质</option></select></label>
+<label id="distLabel">研究行程 px<input id="distance" type="number" step="1"></label>
+<label>参考角频率 rad/s<input id="reference" type="number" value="36" min="18" max="65"></label>
+<label id="matLabel">Button 材质<select id="material"><option value="DF-1">均匀微弹性</option><option value="DF-0">精密刚性</option></select></label>
+<label><input id="blind" type="checkbox"> 随机盲测</label><button id="begin">应用并开始新轮</button></div><p class="hint" id="condition"></p></section>
+<section><div class="top"><h2>交互样本</h2><label><input id="disabled" type="checkbox"> 禁用组件</label><button id="standard">同步输入</button><button id="save">保存并结束本轮</button></div><div id="lanes"></div><p role="status" id="notice"></p></section>
+<section><div class="top"><h2>运行曲线</h2><label>通道<select id="channel"></select></label><label>观测量<select id="metric"><option value="0">位置 / 反馈量</option><option value="1">速度</option><option value="2">加速度</option><option value="3">目标</option><option value="4">实际呈现行程 px</option><option value="6">表面亮度变化比例</option></select></label></div><canvas id="chart" width="960" height="190"></canvas><p id="legend"></p></section>
+<section><h2>研究记录</h2><div class="toolbar"><label>已保存轮次<select id="history"></select></label><button id="reopen">打开记录</button><label id="voteLabel">体验偏好<select id="vote"></select></label><button id="reveal">提交选择并揭示</button></div><p id="result"></p><details><summary>输入、控制权及业务回执</summary><pre id="events"></pre></details></section>
+</main><script type="module" src="./micro.js"></script></body></html>

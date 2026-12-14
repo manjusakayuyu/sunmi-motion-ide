@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SUNMI Motion · 创作工作台</title>
+    <link rel="stylesheet" href="./style.css" />
+  <meta name="robots" content="noindex,nofollow"><link rel="icon" href="./motion.svg"></head>
+  <body>
+    <header>
+      <div class="brand">
+        <i aria-hidden="true">≋</i><strong>SUNMI</strong><span>Motion</span>
+      </div>
+      <span class="split"></span>
+      <div id="crumb"></div>
+      <a id="componentLab" hidden>组件运动对照</a>
+      <a href="./asset-bridge.html">SUNUI 组件 ↗</a>
+      <a id="microLab" hidden>组件微交互</a>
+      <a id="orchestrationLab" hidden>运动编排</a>
+      <a id="distanceLab" hidden>距离研究</a>
+      <button id="mobileLibrary">体验工程</button><span id="rev"></span>
+      <div class="push"></div>
+      <button id="undo" title="撤销">↶</button
+      ><button id="redo" title="重做">↷</button><button id="save">保存</button
+      ><span class="split"></span>
+      <div class="mode">
+        <button id="edit" class="active">编辑</button
+        ><button id="live">▶ 体验</button>
+      </div>
+      <button id="pause" hidden>暂停</button>
+    </header>
+    <main id="layout">
+      <aside id="explorer">
+        <div class="paneltitle">
+          <h2>资源管理器</h2>
+          <button id="hideLeft" title="折叠资源管理器">‹</button>
+        </div>
+        <label class="field">当前项目<select id="projects"></select></label>
+        <div class="rowbuttons">
+          <button id="new">新建</button><button id="saveAs">另存为</button
+          ><button id="copyProject">复制</button
+          ><button id="branchProject">建立候选</button>
+        </div>
+        <div class="sectionhead">
+          <h3>对象</h3>
+          <button id="add" title="创建对象">＋</button>
+        </div>
+        <div id="tree"></div>
+        <details open>
+          <summary>项目定义</summary>
+          <div id="definitions"></div>
+        </details>
+        <details>
+          <summary>实验与资产</summary>
+          <div id="assets"></div>
+        </details>
+        <div class="panefoot">
+          <button id="layoutReset">恢复面板布局</button>
+        </div>
+      </aside>
+      <div class="grip vertical" id="leftGrip"></div>
+      <section class="center">
+        <div class="canvasbar">
+          <button id="showLeft" hidden>☰ 资源</button><strong>创作画布</strong
+          ><span id="objectCount"></span>
+          <div class="push"></div>
+          <label>背景 <input type="color" id="bg" title="画布背景" /></label
+          ><button id="showRight" hidden>工程与属性</button>
+        </div>
+        <div class="viewport" id="viewport">
+          <div id="world" aria-label="Live Canvas"></div>
+          <div id="empty">
+            <div class="emptysymbol" aria-hidden="true">◇</div>
+            <h1>从空白画布开始</h1>
+<button id="emptyObject">添加对象</button>
+          </div>
+        </div>
+        <div class="grip horizontal" id="bottomGrip"></div>
+        <section class="bottom">
+          <div class="tabs">
+            <button data-bottom="behavior" class="active">行为编辑器</button
+            ><button data-bottom="timeline">运行轨迹</button
+            ><button data-bottom="personality">运动研究</button
+            ><button data-bottom="continuity">连续性</button
+            ><button data-bottom="changes">变更审阅</button>
+            <div class="push"></div>
+            <button id="toggleBottom" title="折叠或恢复">⌄</button>
+          </div>
+          <div class="bottomcontent">
+            <div id="behavior" class="page"><div id="behaviorBody"></div></div>
+            <div id="timeline" class="page" hidden>
+              <div class="rowbuttons">
+                <button id="measure">保存对照研究</button
+                ><select id="studyList" aria-label="已保存研究"></select
+                ><button id="replay">复跑快照</button
+                ><select id="channel" aria-label="曲线">
+                  <option value="x">位置 · px</option>
+                  <option value="v">速度 · px/s</option>
+                  <option value="a">加速度 · px/s²</option>
+                </select>
+              </div>
+              <div id="legend"></div>
+              <canvas id="curve"></canvas>
+              <pre id="runtimeEvents"></pre>
+            </div>
+            <div id="personality" class="page" hidden>
+              <div class="research-tools">
+                <label><input type="checkbox" id="syncResearch"> 同步对照</label>
+                <button id="alignResearch" hidden>对齐至第一组顺序</button>
+                <select id="blindChoice" aria-label="本轮偏好的盲位" hidden></select>
+                <button id="blindResearch">开始盲测</button>
+                <select id="researchProperty" aria-label="观测属性"></select>
+                <select id="researchMetric" aria-label="观测量">
+                  <option value="x">位置 / 尺寸</option><option value="v">速度</option>
+                  <option value="a">加速度</option><option value="target">目标</option>
+                </select>
+                <button id="exportResearch">导出运行曲线</button>
+                <button id="saveComparison">保存本次对照</button>
+              </div>
+              <p id="researchModeHint"></p>
+              <canvas id="researchCurve" aria-label="浏览器逐帧运行曲线"></canvas>
+              <table class="research-table"><thead><tr><th>样本</th><th>理论 T98</th><th>实测 T98</th>
+                <th>零初速理论过冲</th><th>实测最大过冲</th><th>实测停驻</th><th>控制权</th></tr></thead><tbody id="researchRows"></tbody></table>
+              <details id="revealHistory"><summary>已保存的揭示记录</summary><div id="revealRecords"></div></details>
+              <details id="comparisonHistory"><summary>已保存的运行对照</summary>
+                <select id="savedComparisons" aria-label="选择已保存的运行对照"></select>
+                <select id="archivedMetric" aria-label="历史观测量"><option value="x">位置 / 尺寸</option><option value="v">速度</option>
+                <option value="a">加速度</option><option value="target">目标</option></select>
+                <canvas id="archivedCurve" aria-label="已保存的逐帧曲线"></canvas><div id="archivedValues"></div>
+              </details>
+              <p class="muted">浏览器 rAF · 横轴为各次触发后的时间。T98 取首次进入 2% 误差带的时刻；真机测量 Not Run。</p>
+              <div id="researchEvents"></div>
+            </div>
+            <div id="continuity" class="page" hidden>
+              <p id="ctHint"></p><div class="research-tools"><span id="ctTargets"></span><button id="ctReverse" hidden>反向</button><button id="ctAuto" hidden>自动往返 · 待抓取</button><button id="ctScript">运行固定序列</button><button id="ctBlind" hidden>盲测两条轨道</button></div>
+              <div class="research-tools"><button id="ctRecord">录制自由体验</button><button id="ctStop">结束录制</button>
+                <select id="ctChoice" aria-label="此次体验选择"></select><button id="ctSave">保存本轮记录</button>
+                <select id="ctArchive" aria-label="历史轨迹"></select></div>
+              <p id="continuityStatus" role="status"></p>
+              <div class="research-tools"><button id="ctPlay">回放轨迹</button><input type="range" id="ctCursor" min="0" max="0" value="0" aria-label="逐帧回放">
+                <select id="ctMetric" aria-label="轨迹曲线"><option value="0">位置 · px</option><option value="1">速度 · px/s</option>
+                <option value="2">加速度 · px/s²</option><option value="3">目标 · px</option></select></div>
+              <div class="ct-charts"><canvas width="720" height="130" id="ctPlot" aria-label="浏览器采样曲线"></canvas><div id="ctPreview" aria-label="已呈现轮廓回放"></div></div>
+              <pre id="ctDetails"></pre>
+            </div>
+            <div id="changes" class="page" hidden></div>
+          </div>
+        </section>
+      </section>
+      <div class="grip vertical" id="rightGrip"></div>
+      <aside id="right">
+        <div class="tabs">
+          <button id="agentTab" class="active">体验工程</button
+          ><button id="inspectTab">属性</button>
+          <div class="push"></div>
+          <button id="hideRight" title="折叠侧栏">›</button>
+        </div>
+        <div id="agent">
+        </div>
+        <div id="inspector" hidden></div>
+      </aside>
+    </main>
+    <footer>
+      <span class="dot"></span><span id="status" role="status">浏览器工作区</span>
+      <div class="push"></div>
+      <span id="selection"></span><span>仅保存在本浏览器</span>
+    </footer>
+    <dialog id="dialog">
+      <form method="dialog">
+        <h2 id="dialogTitle"></h2>
+        <label id="dialogLabel"></label>
+        <div class="rowbuttons">
+          <button value="cancel" formnovalidate>取消</button
+          ><button value="ok" class="primary">确认</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

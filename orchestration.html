@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>运动编排研究 · SUNMI Motion</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./orchestration.css"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="./motion.svg"></head>
+<body class="orch"><header><a class="home-link" href="./">← SUNMI Motion</a><span>Creation 003-E</span><a id="studio">打开工程</a></header>
+<main><h1 id="title">运动编排研究</h1><p id="intro"></p>
+<div class="controls"><label>编排策略 <select id="policy"></select></label><button id="standard">运行标准输入</button><button id="reset">复位</button><button id="save">保存本轮记录</button></div>
+<section id="work"><div class="workhead"><h2 id="workTitle">交互画布</h2><button id="go" class="primary" hidden>向目标移动</button><span id="live"></span></div><div id="scroll"><div id="arena"></div></div></section>
+<p id="notice" role="status"></p>
+<section><h2>对照记录</h2><div class="controls"><label>本轮 <select id="archive"></select></label><label>对比 <select id="against"></select></label></div><div id="comparison"></div>
+<div class="controls"><label>已存对照 <select id="pairs"></select></label></div>
+<div id="pairForm" hidden><div class="controls"><label>体验偏好 <select id="prefer"><option value="">待裁决</option><option value="left">本轮</option><option value="right">对比</option></select></label><label>观察 <input id="note" maxlength="600" placeholder="可选"></label><button id="savePair">保存对照</button></div></div>
+<div id="detail" hidden><div class="controls"><button id="play">回放轨迹</button><input id="cursor" aria-label="轨迹帧" type="range" min="0" value="0"><span id="clock"></span><button id="download">导出记录</button></div><div id="stage"><div id="mini"></div></div><p id="frameState"></p><div class="tablewrap"><table><thead><tr><th>物质 / 通道</th><th>起点 → 目标</th><th>首次启动 / 首帧变化</th><th>最后停驻</th><th>接管 / 重定向</th></tr></thead><tbody id="channels"></tbody></table></div><details><summary>输入、依赖与任务事件</summary><pre id="events"></pre></details></div></section>
+<p class="note">时间单位 ms。输入反馈取浏览器首次观测到对应 DOM 变化的渲染帧，含合并与未观测标记。真机显示延迟待测。研究状态 Proposed。</p></main><script type="module" src="./orchestration.js"></script></body></html>

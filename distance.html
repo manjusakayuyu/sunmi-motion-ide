@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>距离适应研究 · SUNMI Motion</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./distance.css"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="./motion.svg"></head>
+<body class="distance"><header><a class="home-link" href="./">← SUNMI Motion</a><span>Creation 003-D</span><a id="studio">打开工程</a></header>
+<main><h1 id="title">距离适应研究</h1><div class="settings">
+<label>运动距离 <select id="travel"></select></label>
+<label id="speedLabel">脚本释放速度 <select id="speed"><option>160</option><option selected>900</option><option>2400</option><option>4800</option></select> px/s</label>
+<label id="capLabel"><input type="checkbox" id="cap">应用候选限速 dₘᵢₙ × ω</label>
+</div><p id="hint"></p>
+<div class="actions"><button id="free">独立体验 / 复位</button><button class="primary" id="sync">同步对照</button><button id="blind">随机盲测</button><button id="saveFree">保存自由轨迹</button></div>
+<div class="board"><div id="world" class="live" aria-label="研究画布"></div><span id="empty" hidden></span></div>
+<div class="choices" id="choiceBox" hidden><label>本轮体验选择 <select id="choice"><option value="">请选择</option><option value="0">盲位 1</option><option value="1">盲位 2</option><option value="2">盲位 3</option><option value="tie">无偏好</option></select></label><button id="reveal">保存选择并揭示</button></div>
+<p role="status" id="notice"></p><button id="retry" hidden>重试保存本轮</button><section><h2>运行观测</h2><p id="summary"></p><div class="tablewrap"><table><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="units">净变化与累计行程均来自实际渲染轮廓。峰值取释放或重定向后的浏览器帧及运行时交接事件。单独的帧峰值与运动帧数见导出记录，极短的惯性段可能落在两帧之间；T98 从该次指令算起，取首次进入 2% 区间的帧。停驻以公共内核确认时刻为准。纯弹簧的理论 T98 单列。真机测量待执行。</p></section>
+<section><h2>研究记录</h2><select id="history" aria-label="已保存研究"></select> <button id="openRound">查看记录</button> <button id="replayRound">回放本轮</button> <button id="download">导出本轮数据</button></section>
+</main><script type="module" src="./distance.js"></script></body></html>

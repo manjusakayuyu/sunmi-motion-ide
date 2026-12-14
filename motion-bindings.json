@@ -1,0 +1,47 @@
+{
+  "uniformMicroElastic": {
+    "status": "Proposed",
+    "kind": "surface-press",
+    "surfaceSlot": "surface",
+    "boundarySlot": "boundary",
+    "contentSlot": "content",
+    "hitSlot": "hitArea",
+    "depthCssPx": 2,
+    "omega": 65,
+    "zeta": 0.85,
+    "source": "MC-REVIEW-001 / DM-REVIEW-002"
+  },
+  "localHybridPress": {
+    "status": "Proposed",
+    "kind": "local-press",
+    "surfaceSlots": [
+      "subtractSurface",
+      "addSurface"
+    ],
+    "containerSlot": "container",
+    "contentSlot": "value",
+    "hitSlot": "hitArea",
+    "depthCssPx": 0.4,
+    "omega": 65,
+    "zeta": 0.85,
+    "source": "MC-REVIEW-001 / stepperPress.v1 C",
+    "allowedVariants": [
+      "fill/md/false"
+    ],
+    "unsupportedVariantBehavior": "static quantity interaction; no local surface deformation"
+  },
+  "strongDistanceSelection": {
+    "status": "Proposed",
+    "kind": "selection",
+    "materialSlot": "selectedMaterial",
+    "optionSlot": "options",
+    "containerSlot": "container",
+    "referenceOmega": 36,
+    "referenceDistance": 96,
+    "exponent": 0.5,
+    "minOmega": 24,
+    "maxOmega": 65,
+    "zeta": 0.85,
+    "source": "MC-REVIEW-003 B"
+  }
+}
